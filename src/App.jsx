@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { ChefHat, Search, Camera, Clock, Users, Star, MessageSquare, Send, X, Loader2, Utensils, Leaf, Zap, Calendar, Plus, Trash2, ShoppingCart, Check } from 'lucide-react';
+import { ChefHat, Search, Camera, Clock, Users, Star, MessageSquare, Send, X, Loader2, Utensils, Leaf, Zap, Calendar, Plus, Trash2, ShoppingCart, Check, Sparkles, TrendingUp, Salad, Soup, Pizza } from 'lucide-react';
 
 // API Configuration
 const SPOONACULAR_KEY = '09c14c2e4da24d549327f9955c9d4dc6';
@@ -11,7 +11,7 @@ const App = () => {
   const [loading, setLoading] = useState(false);
   const [selectedRecipe, setSelectedRecipe] = useState(null);
   const [chatMessages, setChatMessages] = useState([
-    { role: 'assistant', content: "Hi! 👋 I'm your AI Chef Assistant. I can help you:\n\n🔍 Find recipes based on ingredients\n📊 Track calories and nutrition\n📅 Plan your weekly meals\n🛒 Generate shopping lists\n\nWhat would you like to do today?" }
+    { role: 'assistant', content: "Hi! I'm your AI Chef Assistant. I can help you:\n\nFind recipes based on ingredients\nTrack calories and nutrition\nPlan your weekly meals\nGenerate shopping lists\n\nWhat would you like to do today?" }
   ]);
   const [userInput, setUserInput] = useState('');
   const [chatLoading, setChatLoading] = useState(false);
@@ -21,10 +21,10 @@ const App = () => {
   const [selectedDate, setSelectedDate] = useState(null);
   const [shoppingList, setShoppingList] = useState([]);
   const [quickSuggestions, setQuickSuggestions] = useState([
-    "🥗 Find healthy low-calorie recipes",
-    "⚡ Quick 30-minute meals",
-    "🌱 Vegetarian dinner ideas",
-    "📅 Plan this week's meals"
+    "Find healthy low-calorie recipes",
+    "Quick 30-minute meals",
+    "Vegetarian dinner ideas",
+    "Plan this week's meals"
   ]);
   const chatEndRef = useRef(null);
 
@@ -125,7 +125,7 @@ const App = () => {
           setTimeout(() => {
             setChatMessages(prev => [...prev, { 
               role: 'assistant', 
-              content: '✨ I found some great recipes for you! Switch to the Discover tab to see them, or I can help you plan them for this week!' 
+              content: 'I found some great recipes for you! Switch to the Discover tab to see them, or I can help you plan them for this week!' 
             }]);
           }, 500);
         }
@@ -149,7 +149,7 @@ const App = () => {
   };
 
   const handleQuickSuggestion = (suggestion) => {
-    setUserInput(suggestion.replace(/[🥗⚡🌱📅]/g, '').trim());
+    setUserInput(suggestion.trim());
   };
 
   const generateAIResponse = async (userMessage, history) => {
@@ -174,7 +174,7 @@ const App = () => {
 4. **Shopping Lists**: Help organize ingredients for shopping
 
 When interacting:
-- Be conversational and use emojis sparingly (🍳 🥗 ⏰)
+- Be conversational and friendly
 - Ask clarifying questions about: dietary preferences, available ingredients, calorie goals, cuisine preferences, cooking time
 - Extract key info: specific ingredients, restrictions (vegetarian, vegan, gluten-free, keto), calorie limits, cuisines, time constraints
 - When you have enough info, say "Let me find some recipes for you!" to trigger search
@@ -303,7 +303,7 @@ Keep responses concise (2-3 sentences max) unless providing recipe details.`
     setChatLoading(true);
     setChatMessages(prev => [...prev, { 
       role: 'user', 
-      content: '📷 Image uploaded',
+      content: 'Image uploaded',
       image: URL.createObjectURL(file)
     }]);
 
@@ -312,7 +312,7 @@ Keep responses concise (2-3 sentences max) unless providing recipe details.`
       
       setChatMessages(prev => [...prev, { 
         role: 'assistant', 
-        content: "Great photo! 📸 I can see fresh ingredients there. What would you like to make with them? I can suggest:\n\n🥗 Salads\n🍜 Stir-fries\n🍲 Soups\n🍝 Pasta dishes\n\nJust let me know your preference!" 
+        content: "Great photo! I can see fresh ingredients there. What would you like to make with them? I can suggest:\n\nSalads\nStir-fries\nSoups\nPasta dishes\n\nJust let me know your preference!" 
       }]);
     } catch (error) {
       console.error('Error processing image:', error);
@@ -334,7 +334,7 @@ Keep responses concise (2-3 sentences max) unless providing recipe details.`
     
     setChatMessages(prev => [...prev, { 
       role: 'assistant', 
-      content: `✅ Added "${recipe.title}" to your ${mealType} on ${date.toLocaleDateString()}!` 
+      content: `Added "${recipe.title}" to your ${mealType} on ${date.toLocaleDateString()}!` 
     }]);
   };
 
